@@ -608,6 +608,7 @@ h3 {
 .emblem-frame {
   width: 136px;
   height: 136px;
+  margin: 0 auto;
   border: 1px solid var(--rail);
   border-radius: 16px;
   background: linear-gradient(180deg, #F8F8F7 0%, #F1F1EF 100%);
@@ -1908,7 +1909,7 @@ footer .rail {
       ];
       var e2 = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
       cols.forEach(function (b) {
-        var bw = 0.24, y0 = -0.56, y1 = y0 + b.h;
+        var bw = 0.24, y0 = -0.44, y1 = y0 + b.h;
         var v = [
           [b.x-bw, y0, -bw],[b.x+bw, y0, -bw],[b.x+bw, y1, -bw],[b.x-bw, y1, -bw],
           [b.x-bw, y0,  bw],[b.x+bw, y0,  bw],[b.x+bw, y1,  bw],[b.x-bw, y1,  bw]
