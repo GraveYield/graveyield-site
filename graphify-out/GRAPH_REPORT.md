@@ -14,15 +14,15 @@
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- updates
-- graphify.yml
-- steps
-- security-guard.yml
-- on
-- guard-scan
-- steps
-- vercel.json
-- README.md
+- Community 0
+- Community 1
+- Community 2
+- Community 3
+- Community 4
+- Community 5
+- Community 6
+- Community 7
+- Community 8
 
 ## God Nodes (most connected - your core abstractions)
 1. `updates` - 6 edges
@@ -44,31 +44,31 @@
 
 ## Communities (9 total, 2 thin omitted)
 
-### Community 0 - "updates"
+### Community 0 - "Community 0"
 Cohesion: 0.17
 Nodes (11): day, interval, time, timezone, updates, directory, labels, open-pull-requests-limit (+3 more)
 
-### Community 1 - "graphify.yml"
+### Community 1 - "Community 1"
 Cohesion: 0.18
 Nodes (10): concurrency, cancel-in-progress, group, name, on, push, workflow_dispatch, permissions (+2 more)
 
-### Community 2 - "steps"
+### Community 2 - "Community 2"
 Cohesion: 0.18
 Nodes (11): permissions, runs-on, steps, jobs, build-graph, contents, name, run (+3 more)
 
-### Community 3 - "security-guard.yml"
+### Community 3 - "Community 3"
 Cohesion: 0.25
 Nodes (7): concurrency, cancel-in-progress, group, name, permissions, contents, security-events
 
-### Community 4 - "on"
+### Community 4 - "Community 4"
 Cohesion: 0.25
 Nodes (8): on, pull_request, push, schedule, workflow_dispatch, branches, branches, cron
 
-### Community 5 - "guard-scan"
+### Community 5 - "Community 5"
 Cohesion: 0.33
 Nodes (6): run, defaults, runs-on, jobs, guard-scan, shell
 
-### Community 6 - "steps"
+### Community 6 - "Community 6"
 Cohesion: 0.33
 Nodes (6): steps, name, run, uses, with, fetch-depth
 
@@ -78,9 +78,9 @@ Nodes (6): steps, name, run, uses, with, fetch-depth
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `guard-scan` connect `guard-scan` to `steps`?**
+- **Why does `guard-scan` connect `Community 5` to `Community 6`?**
   _High betweenness centrality (0.095) - this node is a cross-community bridge._
-- **Why does `jobs` connect `guard-scan` to `security-guard.yml`?**
+- **Why does `jobs` connect `Community 5` to `Community 3`?**
   _High betweenness centrality (0.085) - this node is a cross-community bridge._
-- **Why does `on` connect `on` to `security-guard.yml`?**
+- **Why does `on` connect `Community 4` to `Community 3`?**
   _High betweenness centrality (0.076) - this node is a cross-community bridge._
