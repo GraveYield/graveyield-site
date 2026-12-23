@@ -391,7 +391,6 @@ h3 {
   align-items: center;
   justify-content: center;
 }
-.chip-canvas-box canvas { width: 52px; height: 52px; display: block; }
 .chip-meta { min-width: 0; }
 .chip-meta strong {
   display: block;
@@ -662,7 +661,7 @@ h3 {
   margin-top: 3px;
 }
 
-/* How It Works — 3 Elevated Curvy 3D Hardware Emblem Cards */
+/* How It Works — 3 Elevated Cards with Full-Width Protocol Micro-Schematics */
 .arch-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -671,7 +670,7 @@ h3 {
   border: none;
 }
 .arch-cell {
-  padding: 32px 28px;
+  padding: 24px 24px 28px;
   border: none;
   border-radius: var(--radius-card);
   background: var(--surface);
@@ -685,22 +684,71 @@ h3 {
   box-shadow: var(--shadow-card-hover);
   transform: translateY(-2px);
 }
-.emblem-frame {
-  width: 136px;
-  height: 136px;
-  margin: 0 auto;
-  border: none;
-  border-radius: 22px;
-  background: linear-gradient(180deg, #F6F6F4 0%, #ECECE9 100%);
-  box-shadow: var(--shadow-card-inset);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.schematic-stage {
+  width: 100%;
+  border-radius: 18px;
+  padding: 8px;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.055) 0.9px, transparent 0) 0 0 / 12px 12px,
+    linear-gradient(180deg, #F6F6F4 0%, #EFEFEC 100%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
   overflow: hidden;
-  transition: box-shadow 0.18s ease;
 }
-.arch-cell:hover .emblem-frame { box-shadow: var(--shadow-card-sm); }
-.emblem-frame canvas { width: 136px; height: 136px; display: block; }
+.schematic-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.schematic-svg text { font-family: var(--font-mono); }
+
+/* Hero Verified Seal & Micro-Schematic Motion */
+.chip-canvas-box svg { width: 52px; height: 52px; display: block; }
+@keyframes gy-beacon {
+  0% { transform: scale(0.86); opacity: 0.55; }
+  70% { transform: scale(1.26); opacity: 0; }
+  100% { transform: scale(1.26); opacity: 0; }
+}
+@keyframes gy-bit-sweep {
+  0%, 10% { fill: rgba(25, 25, 25, 0.14); }
+  18%, 74% { fill: #191919; }
+  88%, 100% { fill: rgba(25, 25, 25, 0.14); }
+}
+@keyframes gy-cert-lock {
+  0%, 42% { opacity: 0.35; }
+  54%, 82% { opacity: 1; }
+  94%, 100% { opacity: 0.35; }
+}
+@keyframes gy-flow-dash {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes gy-packet {
+  0% { transform: translateX(0); opacity: 0; }
+  12% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { transform: translateX(64px); opacity: 0; }
+}
+@keyframes gy-atomic-pulse {
+  0%, 100% { stroke-opacity: 0.24; }
+  45%, 65% { stroke-opacity: 0.62; }
+}
+.seal-ring-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gy-beacon 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.bit-led { animation: gy-bit-sweep 4.6s ease-in-out infinite; }
+.bit-led.b1 { animation-delay: 0s; }
+.bit-led.b2 { animation-delay: 0.22s; }
+.bit-led.b3 { animation-delay: 0.44s; }
+.bit-led.b4 { animation-delay: 0.66s; }
+.bit-led.b5 { animation-delay: 0.88s; }
+.bit-led.b6 { animation-delay: 1.10s; }
+.cert-badge-active { animation: gy-cert-lock 4.6s ease-in-out infinite; }
+.phase-packet { animation: gy-packet 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.flow-line { animation: gy-flow-dash 1.8s linear infinite; }
+.flow-line-slow { animation: gy-flow-dash 2.3s linear infinite; }
+.atomic-frame { animation: gy-atomic-pulse 3.6s ease-in-out infinite; }
+
 .arch-cell p {
   margin: 0;
   font-size: 14.5px;
@@ -1140,7 +1188,10 @@ footer .rail { padding: 56px 48px 44px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .bit-led { fill: #191919 !important; }
+  .cert-badge-active { opacity: 1 !important; }
+  .phase-packet, .seal-ring-pulse { opacity: 0 !important; }
 }
 
 @media (max-width: 960px) {
@@ -1296,7 +1347,12 @@ footer .rail { padding: 56px 48px 44px; }
 
       <a class="status-chip-card" href="#status">
         <div class="chip-canvas-box" aria-hidden="true">
-          <canvas id="canvas-hero-seal" width="104" height="104"></canvas>
+          <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="26" cy="26" r="19" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="2 3"/>
+            <circle class="seal-ring-pulse" cx="26" cy="26" r="13.5" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+            <polygon points="26,13.5 36.8,19.75 36.8,32.25 26,38.5 15.2,32.25 15.2,19.75" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M21.4 26.2L24.6 29.4L31 23" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
         <div class="chip-meta">
           <strong>NS-3 Solana Devnet</strong>
@@ -1437,8 +1493,54 @@ footer .rail { padding: 56px 48px 44px; }
 
     <div class="arch-grid">
       <div class="arch-cell">
-        <div class="emblem-frame" aria-hidden="true">
-          <canvas class="emblem-3d" data-kind="scanner" width="272" height="272"></canvas>
+        <div class="schematic-stage" aria-hidden="true">
+          <svg class="schematic-svg" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Collector rails -->
+            <path d="M35 42V51H245V42M77 42V51M119 42V51M161 42V51M203 42V51M140 51V59M140 79V93" stroke="rgba(25,25,25,0.18)" stroke-width="1" stroke-linecap="round"/>
+            <!-- 6 Criterion Bit Cells -->
+            <g>
+              <rect x="17" y="14" width="36" height="28" rx="8" fill="#FFFFFF" stroke="rgba(0,0,0,0.09)" stroke-width="1"/>
+              <text x="35" y="26" text-anchor="middle" fill="#191919" font-size="8.5" font-weight="500">C1</text>
+              <rect class="bit-led b1" x="26" y="32" width="18" height="4" rx="2" fill="#191919"/>
+
+              <rect x="59" y="14" width="36" height="28" rx="8" fill="#FFFFFF" stroke="rgba(0,0,0,0.09)" stroke-width="1"/>
+              <text x="77" y="26" text-anchor="middle" fill="#191919" font-size="8.5" font-weight="500">C2</text>
+              <rect class="bit-led b2" x="68" y="32" width="18" height="4" rx="2" fill="#191919"/>
+
+              <rect x="101" y="14" width="36" height="28" rx="8" fill="#FFFFFF" stroke="rgba(0,0,0,0.09)" stroke-width="1"/>
+              <text x="119" y="26" text-anchor="middle" fill="#191919" font-size="8.5" font-weight="500">C3</text>
+              <rect class="bit-led b3" x="110" y="32" width="18" height="4" rx="2" fill="#191919"/>
+
+              <rect x="143" y="14" width="36" height="28" rx="8" fill="#FFFFFF" stroke="rgba(0,0,0,0.09)" stroke-width="1"/>
+              <text x="161" y="26" text-anchor="middle" fill="#191919" font-size="8.5" font-weight="500">C4</text>
+              <rect class="bit-led b4" x="152" y="32" width="18" height="4" rx="2" fill="#191919"/>
+
+              <rect x="185" y="14" width="36" height="28" rx="8" fill="#FFFFFF" stroke="rgba(0,0,0,0.09)" stroke-width="1"/>
+              <text x="203" y="26" text-anchor="middle" fill="#191919" font-size="8.5" font-weight="500">C5</text>
+              <rect class="bit-led b5" x="194" y="32" width="18" height="4" rx="2" fill="#191919"/>
+
+              <rect x="227" y="14" width="36" height="28" rx="8" fill="#FFFFFF" stroke="rgba(0,0,0,0.09)" stroke-width="1"/>
+              <text x="245" y="26" text-anchor="middle" fill="#191919" font-size="8.5" font-weight="500">C6</text>
+              <rect class="bit-led b6" x="236" y="32" width="18" height="4" rx="2" fill="#191919"/>
+            </g>
+            <!-- 0x3F Gate Pill -->
+            <rect x="98" y="59" width="84" height="20" rx="10" fill="#191919"/>
+            <text x="140" y="72" text-anchor="middle" fill="#FFFFFF" font-size="8.5" letter-spacing="0.04em">0x3F · 6/6</text>
+            <!-- Two-Phase Confirmation Track -->
+            <rect x="17" y="98" width="86" height="24" rx="12" fill="#FFFFFF" stroke="rgba(0,0,0,0.10)" stroke-width="1"/>
+            <circle cx="30" cy="110" r="3" fill="#191919"/>
+            <text x="65" y="113" text-anchor="middle" fill="#191919" font-size="8.5" letter-spacing="0.02em">EPOCH N</text>
+
+            <line x1="103" y1="110" x2="177" y2="110" stroke="rgba(25,25,25,0.22)" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <circle class="phase-packet" cx="108" cy="110" r="2.8" fill="#191919"/>
+            <text x="140" y="102" text-anchor="middle" fill="rgba(25,25,25,0.62)" font-size="7.5" letter-spacing="0.04em">≥2 EPOCHS</text>
+
+            <g class="cert-badge-active">
+              <rect x="177" y="98" width="86" height="24" rx="12" fill="#191919"/>
+              <path d="M188.5 110.2L191.2 112.9L196 107.6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="228" y="113" text-anchor="middle" fill="#FFFFFF" font-size="8.5" letter-spacing="0.03em">CERTIFIED</text>
+            </g>
+          </svg>
         </div>
         <div>
           <span class="eyebrow">01 · GraveScanner</span>
@@ -1448,8 +1550,43 @@ footer .rail { padding: 56px 48px 44px; }
       </div>
 
       <div class="arch-cell">
-        <div class="emblem-frame" aria-hidden="true">
-          <canvas class="emblem-3d" data-kind="vault" width="272" height="272"></canvas>
+        <div class="schematic-stage" aria-hidden="true">
+          <svg class="schematic-svg" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outer Atomic Transaction Bracket -->
+            <rect class="atomic-frame" x="12" y="20" width="256" height="90" rx="16" fill="rgba(255,255,255,0.58)" stroke="#191919" stroke-width="1.15" stroke-dasharray="4 3"/>
+            <rect x="24" y="11" width="86" height="18" rx="9" fill="#191919"/>
+            <text x="67" y="22.8" text-anchor="middle" fill="#FFFFFF" font-size="8" letter-spacing="0.04em">ATOMIC TX</text>
+            <rect x="186" y="11" width="70" height="18" rx="9" fill="#FFFFFF" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>
+            <text x="221" y="22.8" text-anchor="middle" fill="#191919" font-size="8" letter-spacing="0.04em">ALL OR 0</text>
+
+            <!-- Flowing Connectors -->
+            <line x1="92" y1="67" x2="106" y2="67" stroke="rgba(25,25,25,0.18)" stroke-width="1.6"/>
+            <line class="flow-line" x1="92" y1="67" x2="106" y2="67" stroke="#191919" stroke-width="1.6" stroke-dasharray="4 4"/>
+            <line x1="174" y1="67" x2="188" y2="67" stroke="rgba(25,25,25,0.18)" stroke-width="1.6"/>
+            <line class="flow-line" x1="174" y1="67" x2="188" y2="67" stroke="#191919" stroke-width="1.6" stroke-dasharray="4 4"/>
+
+            <!-- Node 1: Raydium V4 -->
+            <rect x="24" y="42" width="68" height="50" rx="12" fill="#FFFFFF" stroke="rgba(0,0,0,0.10)" stroke-width="1"/>
+            <circle cx="54.5" cy="56" r="4.5" stroke="#191919" stroke-width="1.2"/>
+            <circle cx="61.5" cy="56" r="4.5" stroke="rgba(25,25,25,0.45)" stroke-width="1.2"/>
+            <text x="58" y="75" text-anchor="middle" fill="#191919" font-size="8" font-weight="500" letter-spacing="0.02em">RAYDIUM</text>
+            <text x="58" y="85" text-anchor="middle" fill="rgba(25,25,25,0.58)" font-size="7.5">V4 LP</text>
+
+            <!-- Node 2: Jupiter v6 Swap -->
+            <rect x="106" y="42" width="68" height="50" rx="12" fill="#191919"/>
+            <path d="M134 54H146M143.5 51.5L146 54L143.5 56.5M146 59H134M136.5 56.5L134 59L136.5 61.5" stroke="#FFFFFF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="140" y="75" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="500" letter-spacing="0.02em">JUPITER</text>
+            <text x="140" y="85" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-size="7.5">V6 SWAP</text>
+
+            <!-- Node 3: Receipt -->
+            <rect x="188" y="42" width="68" height="50" rx="12" fill="#FFFFFF" stroke="rgba(0,0,0,0.10)" stroke-width="1"/>
+            <rect x="216" y="50.5" width="12" height="12" rx="3" stroke="#191919" stroke-width="1.2"/>
+            <path d="M219.2 56.6L221.2 58.6L225 54.6" stroke="#191919" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="222" y="75" text-anchor="middle" fill="#191919" font-size="8" font-weight="500" letter-spacing="0.02em">RECEIPT</text>
+            <text x="222" y="85" text-anchor="middle" fill="rgba(25,25,25,0.58)" font-size="7.5">ON-CHAIN</text>
+
+            <text x="140" y="128" text-anchor="middle" fill="rgba(25,25,25,0.60)" font-size="8" letter-spacing="0.04em">INVARIANT FAIL → FULL REVERT</text>
+          </svg>
         </div>
         <div>
           <span class="eyebrow">02 · GraveVault</span>
@@ -1459,8 +1596,43 @@ footer .rail { padding: 56px 48px 44px; }
       </div>
 
       <div class="arch-cell">
-        <div class="emblem-frame" aria-hidden="true">
-          <canvas class="emblem-3d" data-kind="settle" width="272" height="272"></canvas>
+        <div class="schematic-stage" aria-hidden="true">
+          <svg class="schematic-svg" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Base Split Rails -->
+            <path d="M66 70C88 70 92 26 116 26" stroke="rgba(25,25,25,0.15)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M66 70H116" stroke="rgba(25,25,25,0.15)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M66 70C88 70 92 114 116 114" stroke="rgba(25,25,25,0.15)" stroke-width="1.4" stroke-linecap="round"/>
+
+            <!-- Animated Flow Signals -->
+            <path class="flow-line" d="M66 70C88 70 92 26 116 26" stroke="#191919" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 18"/>
+            <path class="flow-line" d="M66 70H116" stroke="#5C5C5C" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 18"/>
+            <path class="flow-line-slow" d="M66 70C88 70 92 114 116 114" stroke="#858585" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 19"/>
+
+            <!-- Source Node: SOL IN -->
+            <rect x="12" y="52" width="54" height="36" rx="12" fill="#191919"/>
+            <text x="39" y="68" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="500" letter-spacing="0.04em">SOL</text>
+            <text x="39" y="79.5" text-anchor="middle" fill="rgba(255,255,255,0.62)" font-size="7.5" letter-spacing="0.05em">IN</text>
+
+            <!-- Lane 1: 40% LP Vault (Unsweepable) -->
+            <rect x="116" y="11" width="152" height="30" rx="11" fill="#FFFFFF" stroke="rgba(0,0,0,0.09)" stroke-width="1"/>
+            <rect x="126.5" y="24.5" width="7" height="5.5" rx="1.5" stroke="#191919" stroke-width="1.15"/>
+            <path d="M128 24.5V22.8C128 21.7 128.9 20.8 130 20.8C131.1 20.8 132 21.7 132 22.8V24.5" stroke="#191919" stroke-width="1.15"/>
+            <text x="142" y="29" fill="#191919" font-size="8.5" font-weight="500" letter-spacing="0.02em">LP VAULT</text>
+            <text x="256" y="29.5" text-anchor="end" fill="#191919" font-size="10" font-weight="500">40%</text>
+
+            <!-- Lane 2: 40% Salvor -->
+            <rect x="116" y="55" width="152" height="30" rx="11" fill="#FFFFFF" stroke="rgba(0,0,0,0.09)" stroke-width="1"/>
+            <path d="M126.5 70H134M131 67L134 70L131 73" stroke="#5C5C5C" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="142" y="73" fill="#191919" font-size="8.5" font-weight="500" letter-spacing="0.02em">SALVOR</text>
+            <text x="256" y="73.5" text-anchor="end" fill="#525252" font-size="10" font-weight="500">40%</text>
+
+            <!-- Lane 3: ≤20% Protocol (Hard Cap) -->
+            <rect x="116" y="99" width="152" height="30" rx="11" fill="#FFFFFF" stroke="rgba(0,0,0,0.09)" stroke-width="1"/>
+            <path d="M126.5 110.5H133.5M130 110.5V117.5" stroke="#191919" stroke-width="1.25" stroke-linecap="round"/>
+            <text x="142" y="117" fill="#191919" font-size="8.5" font-weight="500" letter-spacing="0.02em">PROTOCOL</text>
+            <line x1="216" y1="106" x2="216" y2="122" stroke="rgba(25,25,25,0.28)" stroke-width="1" stroke-dasharray="2 2"/>
+            <text x="256" y="117.5" text-anchor="end" fill="#191919" font-size="10" font-weight="500">≤20%</text>
+          </svg>
         </div>
         <div>
           <span class="eyebrow">03 · Settlement Vault</span>
@@ -2001,215 +2173,6 @@ footer .rail { padding: 56px 48px 44px; }
       renderCommittedSplit(20, 40);
     });
   }
-
-  /* 5. Contained 3D Monochrome Hardware Emblems (visibility-gated via IntersectionObserver) */
-  var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  var reducedMotion = motionQuery ? motionQuery.matches : false;
-
-  function project3D(p, rx, ry, scale, cx, cy) {
-    var x = p[0], y = p[1], z = p[2];
-    var cyr = Math.cos(ry), syr = Math.sin(ry);
-    var x1 = x * cyr - z * syr;
-    var z1 = x * syr + z * cyr;
-    var cxr = Math.cos(rx), sxr = Math.sin(rx);
-    var y2 = y * cxr - z1 * sxr;
-    var z2 = y * sxr + z1 * cxr;
-    var persp = 4.2 / (4.2 - z2 * 0.45);
-    return [cx + x1 * scale * persp, cy - y2 * scale * persp, z2];
-  }
-
-  function drawHeroSeal(c, t) {
-    var ctx = c.getContext('2d');
-    var w = c.width, h = c.height, cx = w / 2, cy = h / 2;
-    ctx.clearRect(0, 0, w, h);
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
-    var pts = [[0,1,0],[0,-1,0],[1,0,0],[-1,0,0],[0,0,1],[0,0,-1]];
-    var edges = [[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2]];
-    var proj = pts.map(function (p) { return project3D(p, 0.48, t * 0.65, 28, cx, cy); });
-    ctx.beginPath();
-    edges.forEach(function (e) {
-      ctx.moveTo(proj[e[0]][0], proj[e[0]][1]);
-      ctx.lineTo(proj[e[1]][0], proj[e[1]][1]);
-    });
-    ctx.strokeStyle = 'rgba(255,255,255,0.86)';
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
-    proj.forEach(function (pt) {
-      ctx.beginPath();
-      ctx.arc(pt[0], pt[1], 2.2, 0, Math.PI * 2);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fill();
-    });
-  }
-
-  function drawEmblem(canvas, kind, t) {
-    var ctx = canvas.getContext('2d');
-    var w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2;
-    ctx.clearRect(0, 0, w, h);
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
-
-    var pad = 22;
-    ctx.fillStyle = 'rgba(0,0,0,0.14)';
-    [[pad, pad], [w - pad, pad], [pad, h - pad], [w - pad, h - pad]].forEach(function (pt) {
-      ctx.beginPath();
-      ctx.arc(pt[0], pt[1], 2.5, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    var rx = 0.54, ry = t * 0.45;
-
-    function drawDepthEdges(verts, edges, baseAlpha, lw) {
-      edges.forEach(function (pair) {
-        var a = verts[pair[0]], b = verts[pair[1]];
-        var zAvg = (a[2] + b[2]) * 0.5;
-        var alpha = Math.max(0.16, Math.min(0.95, baseAlpha * (0.64 + zAvg * 0.30)));
-        ctx.beginPath();
-        ctx.moveTo(a[0], a[1]);
-        ctx.lineTo(b[0], b[1]);
-        ctx.strokeStyle = 'rgba(25,25,25,' + alpha.toFixed(2) + ')';
-        ctx.lineWidth = lw;
-        ctx.stroke();
-      });
-    }
-
-    if (kind === 'scanner') {
-      [1.0, 0.62].forEach(function (rad, idx) {
-        ctx.beginPath();
-        for (var i = 0; i <= 56; i++) {
-          var a = (i / 56) * Math.PI * 2;
-          var pt = project3D([Math.cos(a) * rad, idx === 0 ? 0 : 0.16, Math.sin(a) * rad], rx + idx * 0.24, ry * (idx === 0 ? 1 : -1.2), 74, cx, cy);
-          if (i === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
-        }
-        ctx.strokeStyle = idx === 0 ? 'rgba(25,25,25,0.84)' : 'rgba(25,25,25,0.36)';
-        ctx.lineWidth = idx === 0 ? 2.2 : 1.5;
-        ctx.stroke();
-      });
-      for (var k = 0; k < 6; k++) {
-        var ang = (k / 6) * Math.PI * 2;
-        var p = project3D([Math.cos(ang), 0, Math.sin(ang)], rx, ry, 74, cx, cy);
-        var rNode = 3.5 + Math.max(0, p[2] * 1.4);
-        ctx.beginPath();
-        ctx.arc(p[0], p[1], rNode, 0, Math.PI * 2);
-        ctx.fillStyle = p[2] > 0 ? '#191919' : 'rgba(25,25,25,0.44)';
-        ctx.fill();
-      }
-    } else if (kind === 'vault') {
-      var e = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
-      function cubeVerts(s) {
-        return [
-          [-s,-s,-s],[s,-s,-s],[s,s,-s],[-s,s,-s],
-          [-s,-s,s],[s,-s,s],[s,s,s],[-s,s,s]
-        ].map(function (p) { return project3D(p, rx, ry, 64, cx, cy); });
-      }
-      var inner = cubeVerts(0.42);
-      var outer = cubeVerts(0.88);
-      ctx.beginPath();
-      [2,3,7,6].forEach(function (idx, i) { if (i === 0) ctx.moveTo(inner[idx][0], inner[idx][1]); else ctx.lineTo(inner[idx][0], inner[idx][1]); });
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(25,25,25,0.09)';
-      ctx.fill();
-      drawDepthEdges(inner, e, 0.48, 1.5);
-      drawDepthEdges(outer, e, 0.86, 2.0);
-    } else {
-      var rySettle = Math.sin(t * 0.55) * 0.28 + 0.36;
-      var cols = [
-        { x: -0.76, h: 1.04, a: 0.92, topFill: 'rgba(25,25,25,0.20)', sideFill: 'rgba(25,25,25,0.10)' },
-        { x: 0.0,   h: 1.04, a: 0.68, topFill: 'rgba(25,25,25,0.12)', sideFill: 'rgba(25,25,25,0.06)' },
-        { x: 0.76,  h: 0.52, a: 0.48, topFill: 'rgba(25,25,25,0.07)', sideFill: 'rgba(25,25,25,0.03)' }
-      ];
-      var e2 = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
-      var rendered = cols.map(function (b) {
-        var bw = 0.21, y0 = -0.52, y1 = y0 + b.h;
-        var v = [
-          [b.x-bw, y0, -bw],[b.x+bw, y0, -bw],[b.x+bw, y1, -bw],[b.x-bw, y1, -bw],
-          [b.x-bw, y0,  bw],[b.x+bw, y0,  bw],[b.x+bw, y1,  bw],[b.x-bw, y1,  bw]
-        ].map(function (p) { return project3D(p, 0.42, rySettle, 72, cx, cy); });
-        var zCenter = (v[0][2] + v[6][2]) * 0.5;
-        return { b: b, v: v, z: zCenter };
-      });
-      rendered.sort(function (a, b) { return a.z - b.z; });
-      rendered.forEach(function (item) {
-        var v = item.v, b = item.b;
-        ctx.beginPath();
-        [4,5,6,7].forEach(function (idx, i) { if (i === 0) ctx.moveTo(v[idx][0], v[idx][1]); else ctx.lineTo(v[idx][0], v[idx][1]); });
-        ctx.closePath();
-        ctx.fillStyle = b.sideFill;
-        ctx.fill();
-        ctx.beginPath();
-        [2,3,7,6].forEach(function (idx, i) { if (i === 0) ctx.moveTo(v[idx][0], v[idx][1]); else ctx.lineTo(v[idx][0], v[idx][1]); });
-        ctx.closePath();
-        ctx.fillStyle = b.topFill;
-        ctx.fill();
-        drawDepthEdges(v, e2, b.a, 1.85);
-      });
-    }
-  }
-
-  var heroSeal = document.getElementById('canvas-hero-seal');
-  var emblems = Array.prototype.slice.call(document.querySelectorAll('.emblem-3d'));
-  var visibleSet = new Set();
-  var start = performance.now();
-  var rafId = 0;
-
-  function renderOne(el, t) {
-    if (el === heroSeal) drawHeroSeal(el, t);
-    else drawEmblem(el, el.getAttribute('data-kind'), t);
-  }
-
-  function frame(now) {
-    rafId = 0;
-    if (document.hidden || visibleSet.size === 0) return;
-    var t = reducedMotion ? 0.6 : (now - start) * 0.001;
-    visibleSet.forEach(function (el) { renderOne(el, t); });
-    if (!reducedMotion) rafId = requestAnimationFrame(frame);
-  }
-
-  function ensureLoop() {
-    if (!reducedMotion && !document.hidden && visibleSet.size > 0 && !rafId) {
-      rafId = requestAnimationFrame(frame);
-    }
-  }
-
-  var allCanvases = (heroSeal ? [heroSeal] : []).concat(emblems);
-  allCanvases.forEach(function (el) { renderOne(el, 0.6); });
-
-  if (motionQuery && motionQuery.addEventListener) {
-    motionQuery.addEventListener('change', function (e) {
-      reducedMotion = e.matches;
-      if (reducedMotion && rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-        allCanvases.forEach(function (el) { renderOne(el, 0.6); });
-      } else {
-        ensureLoop();
-      }
-    });
-  }
-
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) visibleSet.add(entry.target);
-        else visibleSet.delete(entry.target);
-      });
-      ensureLoop();
-    }, { threshold: 0.05 });
-    allCanvases.forEach(function (el) { io.observe(el); });
-  } else {
-    allCanvases.forEach(function (el) { visibleSet.add(el); });
-    ensureLoop();
-  }
-
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden && rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = 0;
-    } else {
-      ensureLoop();
-    }
-  });
 })();
 </script>
 </body>
