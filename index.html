@@ -1148,42 +1148,137 @@ h3 {
   letter-spacing: 0.04em;
 }
 
-/* Footer — Quiet 4-Column Directory */
-footer .rail { padding: 56px 48px 44px; }
-.foot-grid {
+/* Footer — Elevated Curvy Directory (LayerZero-inspired high-contrast typography) */
+footer .rail { padding: 48px 48px 56px; }
+.foot-card {
+  border: none;
+  border-radius: var(--radius-card-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  padding: 40px 44px 32px;
+}
+.foot-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--rail);
+}
+.foot-brand-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.foot-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  max-width: 380px;
+  margin: 0;
+}
+.foot-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.foot-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  background: var(--surface-subtle);
+  box-shadow: var(--shadow-card-inset);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.foot-meta-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+  flex-shrink: 0;
+}
+.foot-cols {
   display: grid;
-  grid-template-columns: 1.8fr 1fr 1fr 1fr;
-  gap: 32px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 28px;
+  padding: 36px 0 34px;
 }
 .foot-col h4 {
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-weight: 500;
-  color: var(--ink);
-  margin: 0 0 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 16px;
 }
-.foot-links { display: flex; flex-direction: column; }
+.foot-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
 .foot-col a {
-  display: block;
-  font-size: 13.5px;
-  color: var(--ink-muted);
-  padding: 4px 0;
-  transition: color 0.14s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: -0.014em;
+  line-height: 1.35;
+  color: var(--ink);
+  padding: 7px 0;
+  transition: color 0.15s ease;
 }
-.foot-col a:hover { color: var(--ink-black); }
-.foot-desc {
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--ink-muted);
-  max-width: 300px;
-  margin: 12px 0 0;
+.foot-col a::after {
+  content: '↗';
+  font-size: 12px;
+  color: var(--ink-faint);
+  opacity: 0;
+  transform: translate(-3px, 2px);
+  transition: opacity 0.16s ease, transform 0.16s ease, color 0.16s ease;
+}
+.foot-col a:hover {
+  color: var(--ink-black);
+}
+.foot-col a:hover::after {
+  opacity: 0.85;
+  color: var(--ink-black);
+  transform: translate(0, 0);
 }
 .foot-fine {
-  margin-top: 40px;
-  padding-top: 22px;
+  padding-top: 24px;
   border-top: 1px solid var(--rail);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 28px;
   font-size: 12.5px;
   line-height: 1.65;
   color: var(--ink-subtle);
+}
+.foot-fine p {
+  margin: 0;
+  max-width: 720px;
+}
+.foot-copy {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
 }
 
 ::selection { background: #191919; color: #FFFFFF; }
@@ -1215,11 +1310,11 @@ footer .rail { padding: 56px 48px 44px; }
   .settle-grid { padding: 4px 28px 44px; gap: 16px; }
   .inv-grid { padding: 4px 28px 8px; gap: 16px; }
   .ledger-list { padding: 4px 28px 44px; gap: 14px; }
-  .foot-grid { grid-template-columns: repeat(3, 1fr); gap: 28px 20px; }
-  .foot-grid > div:first-child {
-    grid-column: 1 / -1;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--rail);
+  .foot-card { padding: 32px 28px 26px; }
+  .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; padding: 28px 0; }
+  .foot-col:nth-child(n+3) {
+    padding-top: 24px;
+    border-top: 1px solid var(--rail);
   }
   .ledger-row { grid-template-columns: 1fr; gap: 6px; padding: 20px 24px; }
   .ledger-tag { text-align: left; }
@@ -1228,7 +1323,7 @@ footer .rail { padding: 56px 48px 44px; }
   .settle-left { padding: 28px; }
   .inv-cell { padding: 26px 28px; }
   .share-row { padding: 22px 24px; }
-  footer .rail { padding: 44px 28px 36px; }
+  footer .rail { padding: 36px 28px 44px; }
 }
 
 @media (max-width: 720px) {
@@ -1275,20 +1370,22 @@ footer .rail { padding: 56px 48px 44px; }
   .pad { padding: 44px 20px; }
   .pad-sm, .matrix-wrap, .sec-header-row { padding: 32px 20px; }
   .slider-row input[type="range"] { height: 40px; }
-  .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }
-  .foot-col:last-child {
-    grid-column: 1 / -1;
-    padding-top: 18px;
-    border-top: 1px solid var(--rail);
+  footer .rail { padding: 28px 16px 36px; }
+  .foot-card { padding: 26px 20px 24px; border-radius: 24px; }
+  .foot-top { padding-bottom: 22px; gap: 14px; }
+  .foot-actions { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 8px; }
+  .foot-meta-pill { font-size: 10px; padding: 0 11px; height: 34px; gap: 6px; letter-spacing: 0.04em; }
+  .foot-actions .pill-btn { min-height: 36px; height: 36px; padding: 0 13px; font-size: 13px; }
+  .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; padding: 24px 0 22px; }
+  .foot-col:nth-child(n+3) { padding-top: 22px; }
+  .foot-col h4 { margin: 0 0 12px; font-size: 10.5px; }
+  .foot-col a {
+    font-size: 14px;
+    min-height: 36px;
+    padding: 6px 0;
   }
-  .foot-col:last-child .foot-links {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2px 18px;
-  }
-  .foot-col h4 { margin: 0 0 8px; }
-  .foot-col a { min-height: 34px; padding: 5px 0; line-height: 1.35; display: flex; align-items: center; }
-  footer .rail { padding: 36px 20px; }
+  .foot-col a::after { display: none; }
+  .foot-fine { padding-top: 20px; gap: 12px; }
 }
 
 @media print {
@@ -1877,48 +1974,68 @@ footer .rail { padding: 56px 48px 44px; }
 
 <footer>
   <div class="rail">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="#top">
-          <img src="data:image/png;base64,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" alt="" aria-hidden="true" width="19" height="18">
-          GRAVEYIELD
-        </a>
-        <p class="foot-desc">Permissionless settlement of abandoned Solana liquidity pools under on-chain rules. Open source, Apache-2.0.</p>
-      </div>
+    <div class="foot-card">
+      <div class="foot-top">
+        <div class="foot-brand-wrap">
+          <a class="brand" href="#top">
+            <img src="data:image/png;base64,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" alt="" aria-hidden="true" width="19" height="18">
+            GRAVEYIELD
+          </a>
+          <p class="foot-desc">Permissionless settlement of abandoned Solana liquidity pools under on-chain rules.</p>
+        </div>
 
-      <div class="foot-col">
-        <h4>Protocol</h4>
-        <div class="foot-links">
-          <a href="https://github.com/GraveYield/graveyield-protocol" target="_blank" rel="noopener noreferrer">Protocol repo</a>
-          <a href="https://github.com/GraveYield/salvor-bots" target="_blank" rel="noopener noreferrer">Salvor bots</a>
-          <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
-          <a href="https://graveyield-console.vercel.app" target="_blank" rel="noopener noreferrer">Devnet Console</a>
+        <div class="foot-actions">
+          <span class="foot-meta-pill">NS-3 Devnet · Pre-Mainnet</span>
+          <a class="pill-btn" href="#top" aria-label="Back to top">Top <span aria-hidden="true">↑</span></a>
         </div>
       </div>
 
-      <div class="foot-col">
-        <h4>Documentation</h4>
-        <div class="foot-links">
-          <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/docs/whitepaper.md" target="_blank" rel="noopener noreferrer">Whitepaper</a>
-          <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/docs/technical-documentation.md" target="_blank" rel="noopener noreferrer">Technical docs</a>
-          <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/docs/ghostpools-research.md" target="_blank" rel="noopener noreferrer">Ghost Pools research</a>
-          <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/docs/architecture/charter-invariants.md" target="_blank" rel="noopener noreferrer">Charter invariants</a>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Protocol</h4>
+          <div class="foot-links">
+            <a href="https://github.com/GraveYield/graveyield-protocol" target="_blank" rel="noopener noreferrer">Protocol Repo</a>
+            <a href="https://graveyield-console.vercel.app" target="_blank" rel="noopener noreferrer">Devnet Console</a>
+            <a href="https://github.com/GraveYield/salvor-bots" target="_blank" rel="noopener noreferrer">Salvor Bots</a>
+            <a href="https://github.com/GraveYield/grave-indexer" target="_blank" rel="noopener noreferrer">Grave Indexer</a>
+          </div>
+        </div>
+
+        <div class="foot-col">
+          <h4>Resources</h4>
+          <div class="foot-links">
+            <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/docs/whitepaper.md" target="_blank" rel="noopener noreferrer">Whitepaper</a>
+            <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/docs/technical-documentation.md" target="_blank" rel="noopener noreferrer">Technical Docs</a>
+            <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/docs/ghostpools-research.md" target="_blank" rel="noopener noreferrer">Ghost Pools</a>
+            <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/docs/error_codes.md" target="_blank" rel="noopener noreferrer">Error Codes</a>
+          </div>
+        </div>
+
+        <div class="foot-col">
+          <h4>Verification</h4>
+          <div class="foot-links">
+            <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/docs/DEVNET.md" target="_blank" rel="noopener noreferrer">Devnet Record</a>
+            <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/docs/w2-ns3-acceptance/INDEPENDENT_READONLY_VERIFICATION_2026-11-15.md" target="_blank" rel="noopener noreferrer">NS-3 Verification</a>
+            <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/docs/architecture/charter-invariants.md" target="_blank" rel="noopener noreferrer">Charter Invariants</a>
+            <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+          </div>
+        </div>
+
+        <div class="foot-col">
+          <h4>Legal</h4>
+          <div class="foot-links">
+            <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/docs/legal-documentation.md" target="_blank" rel="noopener noreferrer">Legal Docs</a>
+            <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security Policy</a>
+            <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0 License</a>
+            <a href="https://github.com/GraveYield" target="_blank" rel="noopener noreferrer">GitHub Org</a>
+          </div>
         </div>
       </div>
 
-      <div class="foot-col">
-        <h4>Verification &amp; Legal</h4>
-        <div class="foot-links">
-          <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/docs/DEVNET.md" target="_blank" rel="noopener noreferrer">Devnet record</a>
-          <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/docs/w2-ns3-acceptance/INDEPENDENT_READONLY_VERIFICATION_2026-11-15.md" target="_blank" rel="noopener noreferrer">Independent verification</a>
-          <a href="https://github.com/GraveYield/graveyield-protocol/blob/main/docs/legal-documentation.md" target="_blank" rel="noopener noreferrer">Legal documentation</a>
-          <a href="https://github.com/GraveYield" target="_blank" rel="noopener noreferrer">GitHub organization</a>
-        </div>
+      <div class="foot-fine">
+        <p>GraveYield is open-source software (Apache-2.0) deployed on Solana Devnet (NS-3) only — nothing is on Mainnet and no salvage has run. Figures ($2.17B cross-chain; $1.10B Solana, ~155,000 pools) are May 2026 base-case estimates from Ghost Pools (WP-2026-001r4), not recoverable value or protocol revenue.</p>
+        <span class="foot-copy">GRAVEYIELD · APACHE-2.0</span>
       </div>
-    </div>
-
-    <div class="foot-fine">
-      GraveYield is open-source software (Apache-2.0) deployed on Solana Devnet (NS-3) only — nothing is on Mainnet and no salvage has run. Figures ($2.17B cross-chain; $1.10B Solana, ~155,000 pools) are May 2026 base-case estimates from Ghost Pools (WP-2026-001r4), not recoverable value or protocol revenue.
     </div>
   </div>
 </footer>
