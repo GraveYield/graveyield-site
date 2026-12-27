@@ -1,4 +1,4 @@
-# Graph Report - graveyield-site  (2026-12-23)
+# Graph Report - graveyield-site  (2026-12-27)
 
 ## Corpus Check
 - cluster-only mode — file stats not available
