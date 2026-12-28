@@ -384,8 +384,8 @@ header.band {
 .hero-status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 14px 6px 6px;
+  gap: 9px;
+  padding: 8px 14px;
   margin-bottom: 24px;
   border-radius: 9999px;
   background: var(--surface);
@@ -393,6 +393,25 @@ header.band {
   font-size: 13.5px;
   color: var(--ink-muted);
   transition: box-shadow 0.18s ease, transform 0.18s ease, color 0.18s ease;
+}
+.hero-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  flex-shrink: 0;
+  animation: heroLiveBlink 1.8s ease-in-out infinite;
+}
+@keyframes heroLiveBlink {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  }
+  50% {
+    opacity: 0.35;
+    box-shadow: 0 0 0 5px rgba(16, 185, 129, 0);
+  }
 }
 .hero-status-pill:hover {
   box-shadow: var(--shadow-card);
@@ -1510,12 +1529,10 @@ footer .rail { padding: 36px 48px 60px; }
   .pill-btn.lg { height: 46px; padding: 0 22px; font-size: 15px; }
   .hero-top { padding: 34px 20px 28px; }
   .hero-status-pill {
-    width: 100%;
-    justify-content: space-between;
-    padding: 8px 14px 8px 10px;
+    padding: 7px 13px;
     margin-bottom: 20px;
-    font-size: 12.5px;
-    border-radius: 18px;
+    font-size: 13px;
+    border-radius: 9999px;
   }
   .hero-pill-text {
     flex-direction: column;
@@ -1642,26 +1659,8 @@ footer .rail { padding: 36px 48px 60px; }
   <div class="rail">
     <div class="hero-top">
       <a class="hero-status-pill" href="#status">
-        <span class="hero-pill-icon" aria-hidden="true">
-          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle class="seal-ring-pulse" cx="14" cy="14" r="9.5" stroke="rgba(255,255,255,0.52)" stroke-width="1"/>
-            <polygon points="14,5.5 21.36,9.75 21.36,18.25 14,22.5 6.64,18.25 6.64,9.75" fill="rgba(255,255,255,0.08)" stroke="#FFFFFF" stroke-width="1.25" stroke-linejoin="round"/>
-            <path d="M10.8 14.2L13 16.4L17.4 12" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span class="hero-pill-text">
-          <span class="hero-pill-group">
-            <strong>Solana Testnet (Scope A)</strong>
-            <span class="hero-pill-sep" aria-hidden="true">·</span>
-            <span>Pre-Mainnet</span>
-          </span>
-          <span class="hero-pill-sep hero-pill-sep-split" aria-hidden="true">·</span>
-          <span class="hero-pill-group">
-            <span>v1.1.0 sBPF v3</span>
-            <span class="hero-pill-sep" aria-hidden="true">·</span>
-            <span>NS-3 56/56</span>
-          </span>
-        </span>
+        <span class="hero-live-dot" aria-hidden="true"></span>
+        <span class="hero-pill-text"><strong>Live on Testnet</strong></span>
         <span class="hero-pill-arrow" aria-hidden="true">→</span>
       </a>
       <h1>The settlement layer <span class="muted-tone">for derelict liquidity.</span></h1>
