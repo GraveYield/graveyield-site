@@ -36,10 +36,40 @@ jobs:
           tar -xz -f /tmp/gitleaks.tar.gz -C /tmp gitleaks
           /tmp/gitleaks git --redact --verbose .
 
-      - name: Verify Vercel security headers
+      - name: Verify Vercel security headers & SITE-02 CSP posture
         run: |
           set -euo pipefail
           test -f vercel.json
-          grep -q "Content-Security-Policy" vercel.json
-          grep -q "X-Frame-Options" vercel.json
-          grep -q "Strict-Transport-Security" vercel.json
+          test -f app.js
+          node --check app.js
+          python3 - << 'PYEOF'
+          import json, re
+          from pathlib import Path
+
+          cfg = json.loads(Path("vercel.json").read_text(encoding="utf-8"))
+          headers = {
+              h["key"]: h["value"]
+              for rule in cfg.get("headers", [])
+              for h in rule.get("headers", [])
+          }
+          for required in ("Content-Security-Policy", "X-Frame-Options", "Strict-Transport-Security"):
+              assert required in headers, f"Missing required header: {required}"
+
+          csp = headers["Content-Security-Policy"]
+          m = re.search(r"script-src\s+([^;]+)", csp)
+          assert m, "CSP missing script-src directive"
+          script_src = m.group(1)
+          assert "'self'" in script_src, f"script-src must allow 'self': {script_src}"
+          assert "'unsafe-inline'" not in script_src, f"script-src must not allow 'unsafe-inline': {script_src}"
+          assert "'unsafe-eval'" not in script_src, f"script-src must not allow 'unsafe-eval': {script_src}"
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          script_tags = re.findall(r"<script\b[^>]*>", html, flags=re.IGNORECASE)
+          assert script_tags, "Expected external <script src=\"/app.js\"> tag in index.html"
+          for tag in script_tags:
+              assert re.search(r'\bsrc\s*=', tag, flags=re.IGNORECASE), f"Inline <script> tag forbidden: {tag}"
+          assert not re.search(r'\bon(click|change|input|submit|load|error|mouseover|keydown|keyup|focus|blur)\s*=', html, flags=re.IGNORECASE), (
+              "Inline event handler attribute forbidden in index.html"
+          )
+          print("SITE-02 CSP & script-extraction checks passed.")
+          PYEOF
